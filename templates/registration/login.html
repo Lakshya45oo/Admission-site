@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<h1>Log in</h1>
+<form method="post" class="form narrow">
+  {% csrf_token %}
+  {% if form.errors %}<p class="msg error">Wrong username or password. Check both and try again.</p>{% endif %}
+  {% include 'admissions/_field.html' with field=form.username %}
+  {% include 'admissions/_field.html' with field=form.password %}
+  <input type="hidden" name="next" value="{{ next }}">
+  <button class="btn">Log in</button>
+  <p class="muted">New here? <a href="{% url 'register' %}">Create an account</a></p>
+</form>
+{% endblock %}

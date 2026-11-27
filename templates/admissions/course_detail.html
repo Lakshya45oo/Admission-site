@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}{{ course.name }}{% endblock %}
+{% block content %}
+<h1>{{ course.name }}</h1>
+<p class="muted">{{ course.department }} department, code {{ course.code }}</p>
+<div class="two">
+  <div>
+    <p>{{ course.description|default:"Details will be added soon." }}</p>
+    {% if applied %}
+      <p class="msg info">You have already applied for this course. <a href="{% url 'dashboard' %}">View your applications</a></p>
+    {% elif course.is_open and course.seats_left %}
+      <a class="btn" href="{% url 'apply' %}?course={{ course.pk }}">Apply for this course</a>
+    {% else %}<p class="msg error">Applications for this course are closed.</p>{% endif %}
+  </div>
+  <table class="facts-table">
+    <tr><th>Duration</th><td>{{ course.duration_years }} years</td></tr>
+    <tr><th>Seats</th><td>{{ course.seats_left }} left of {{ course.seats }}</td></tr>
+    <tr><th>Minimum Class 12 marks</th><td>{{ course.cutoff_percentage }}%</td></tr>
+    <tr><th>Fee per year</th><td>₹{{ course.fee_per_year }}</td></tr>
+  </table>
+</div>
+{% endblock %}

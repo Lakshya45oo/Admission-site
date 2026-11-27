@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Apply{% endblock %}
+{% block content %}
+<h1>Application form</h1>
+<p class="muted">Fields marked * are required. Documents: PDF, JPG or PNG up to 2 MB.</p>
+<form method="post" enctype="multipart/form-data" class="form" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<p class="msg error">{{ form.non_field_errors }}</p>{% endif %}
+  <fieldset><legend>Course</legend>{% include 'admissions/_field.html' with field=form.course %}</fieldset>
+  <fieldset><legend>Personal details</legend>
+    <div class="cols">
+      {% include 'admissions/_field.html' with field=form.full_name %}
+      {% include 'admissions/_field.html' with field=form.father_name %}
+      {% include 'admissions/_field.html' with field=form.dob %}
+      {% include 'admissions/_field.html' with field=form.gender %}
+      {% include 'admissions/_field.html' with field=form.category %}
+      {% include 'admissions/_field.html' with field=form.phone %}
+    </div>
+    {% include 'admissions/_field.html' with field=form.address %}
+    <div class="cols">
+      {% include 'admissions/_field.html' with field=form.city %}
+      {% include 'admissions/_field.html' with field=form.pincode %}
+    </div>
+  </fieldset>
+  <fieldset><legend>Class 12</legend>
+    <div class="cols">
+      {% include 'admissions/_field.html' with field=form.board %}
+      {% include 'admissions/_field.html' with field=form.passing_year %}
+      {% include 'admissions/_field.html' with field=form.class12_percentage %}
+    </div>
+    <div class="cols">
+      {% include 'admissions/_field.html' with field=form.marksheet %}
+      {% include 'admissions/_field.html' with field=form.photo %}
+    </div>
+  </fieldset>
+  <fieldset><legend>Statement</legend>{% include 'admissions/_field.html' with field=form.statement %}</fieldset>
+  <button class="btn">Submit application</button>
+</form>
+{% endblock %}

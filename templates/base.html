@@ -1,0 +1,46 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Admissions{% endblock %} | Greenfield College</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="{% url 'home' %}">Greenfield College<span>Admissions 2027</span></a>
+    <nav aria-label="Main">
+      <a href="{% url 'course_list' %}">Courses</a>
+      <a href="{% url 'track' %}">Track application</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'dashboard' %}">My applications</a>
+        {% if user.is_staff %}<a href="{% url 'admin:index' %}">Admin</a>{% endif %}
+        <form method="post" action="{% url 'logout' %}" class="inline">{% csrf_token %}<button class="linklike">Log out</button></form>
+      {% else %}
+        <a href="{% url 'login' %}">Log in</a>
+        <a class="btn small" href="{% url 'register' %}">Create account</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+
+{% if messages %}
+<div class="wrap messages" role="status">
+  {% for m in messages %}<p class="msg {{ m.tags }}">{{ m }}</p>{% endfor %}
+</div>
+{% endif %}
+
+<main id="main" class="wrap">{% block content %}{% endblock %}</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Greenfield College, University Road. Admissions help: admissions@greenfield.example</p>
+    <p><a href="{% url 'course_list' %}">Courses</a> &nbsp; <a href="/api/courses/">Courses API</a></p>
+  </div>
+</footer>
+</body>
+</html>

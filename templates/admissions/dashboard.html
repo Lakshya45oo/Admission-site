@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}My applications{% endblock %}
+{% block content %}
+<h1>My applications</h1>
+{% if applications %}
+<table class="table">
+  <thead><tr><th>Number</th><th>Course</th><th>Applied on</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for a in applications %}
+    <tr>
+      <td><a href="{{ a.get_absolute_url }}">{{ a.application_number }}</a></td>
+      <td>{{ a.course.name }}</td>
+      <td>{{ a.applied_on|date:"d M Y" }}</td>
+      <td><span class="pill {{ a.status_class }}">{{ a.get_status_display }}</span></td>
+      <td class="row-actions">
+        <a href="{% url 'receipt' a.application_number %}">Slip</a>
+        {% if a.can_withdraw %}
+        <form method="post" action="{% url 'withdraw' a.application_number %}" class="inline"
+              onsubmit="return confirm('Withdraw this application? This cannot be undone.');">
+          {% csrf_token %}<button class="linklike">Withdraw</button></form>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>You have not applied yet. <a class="btn small" href="{% url 'apply' %}">Start an application</a></p>
+{% endif %}
+{% endblock %}

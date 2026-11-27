@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Slip {{ app.application_number }}{% endblock %}
+{% block content %}
+<article class="receipt">
+  <h1>Application slip</h1>
+  <p class="big">{{ app.application_number }}</p>
+  <table class="facts-table">
+    <tr><th>Applicant</th><td>{{ app.full_name }}</td></tr>
+    <tr><th>Course</th><td>{{ app.course.name }} ({{ app.course.code }})</td></tr>
+    <tr><th>Submitted</th><td>{{ app.applied_on|date:"d M Y, H:i" }}</td></tr>
+    <tr><th>Status</th><td><span class="pill {{ app.status_class }}">{{ app.get_status_display }}</span></td></tr>
+  </table>
+  <p class="muted">Keep this number. Track your result at the Track application page with your date of birth.</p>
+  <button class="btn noprint" onclick="window.print()">Print slip</button>
+</article>
+{% endblock %}

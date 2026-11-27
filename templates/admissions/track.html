@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Track application{% endblock %}
+{% block content %}
+<h1>Track your application</h1>
+<form method="get" class="form narrow">
+  <div class="field"><label for="number">Application number</label>
+    <input id="number" name="number" value="{{ number }}" placeholder="ADM7K2Q9XPL" required></div>
+  <div class="field"><label for="dob">Date of birth</label>
+    <input id="dob" type="date" name="dob" value="{{ dob }}" required></div>
+  <button class="btn">Check status</button>
+</form>
+{% if app %}
+<div class="card result">
+  <h2>{{ app.course.name }}</h2>
+  <p>{{ app.full_name }}: <span class="pill {{ app.status_class }}">{{ app.get_status_display }}</span></p>
+  {% if app.remarks %}<p><strong>Remarks:</strong> {{ app.remarks }}</p>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

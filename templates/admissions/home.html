@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Apply online{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Apply to Greenfield College in one sitting.</h1>
+    <p class="lead">Pick a course, fill one form, upload your Class 12 marksheet and photo. You can check your result any time with your application number.</p>
+    <p class="actions">
+      <a class="btn" href="{% url 'apply' %}">Start your application</a>
+      <a class="btn ghost" href="{% url 'course_list' %}">See all courses</a>
+    </p>
+  </div>
+  <aside class="slip" aria-label="Sample application slip">
+    <h2>Application slip</h2>
+    <dl>
+      <dt>Number</dt><dd>ADM7K2Q9XPL</dd>
+      <dt>Course</dt><dd>B.Sc. (Hons) Computer Science</dd>
+      <dt>Status</dt><dd><span class="pill pending">Under review</span></dd>
+    </dl>
+    <p class="muted">You get a slip like this the moment you submit.</p>
+  </aside>
+</section>
+
+<section class="facts">
+  <p><strong>{{ stats.courses }}</strong> courses open</p>
+  <p><strong>{{ stats.seats }}</strong> seats available</p>
+  <p><strong>{{ stats.applications }}</strong> applications received</p>
+</section>
+
+<section>
+  <h2>How admission works</h2>
+  <ol class="steps">
+    <li><strong>Create an account.</strong> Use your email so we can reach you.</li>
+    <li><strong>Fill the application.</strong> Personal details, Class 12 marks and two uploads.</li>
+    <li><strong>Wait for review.</strong> The office checks your marks against the course cutoff.</li>
+    <li><strong>See the result.</strong> Log in or use the tracking page to view accepted or rejected, with remarks.</li>
+  </ol>
+</section>
+
+{% if courses %}
+<section>
+  <h2>Open for applications</h2>
+  <div class="grid">
+    {% for c in courses %}{% include 'admissions/_course_card.html' %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

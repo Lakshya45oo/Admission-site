@@ -1,0 +1,8 @@
+<article class="card">
+  <h3><a href="{{ c.get_absolute_url }}">{{ c.name }}</a></h3>
+  <p class="muted">{{ c.department }}, {{ c.duration_years }} years</p>
+  <p>Cutoff <strong>{{ c.cutoff_percentage }}%</strong>. Seats left <strong>{{ c.seats_left }}</strong> of {{ c.seats }}.</p>
+  {% if c.is_open and c.seats_left %}
+    <a class="btn small" href="{% url 'apply' %}?course={{ c.pk }}">Apply</a>
+  {% else %}<span class="pill rejected">Closed</span>{% endif %}
+</article>

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}{{ app.application_number }}{% endblock %}
+{% block content %}
+<h1>{{ app.application_number }} <span class="pill {{ app.status_class }}">{{ app.get_status_display }}</span></h1>
+{% if app.remarks %}<p class="msg info"><strong>Remarks from the office:</strong> {{ app.remarks }}</p>{% endif %}
+<div class="two">
+  <table class="facts-table">
+    <tr><th>Course</th><td>{{ app.course.name }}</td></tr>
+    <tr><th>Name</th><td>{{ app.full_name }}</td></tr>
+    <tr><th>Father / guardian</th><td>{{ app.father_name }}</td></tr>
+    <tr><th>Date of birth</th><td>{{ app.dob|date:"d M Y" }}</td></tr>
+    <tr><th>Gender, category</th><td>{{ app.get_gender_display }}, {{ app.get_category_display }}</td></tr>
+    <tr><th>Phone</th><td>{{ app.phone }}</td></tr>
+    <tr><th>Address</th><td>{{ app.address }}, {{ app.city }} {{ app.pincode }}</td></tr>
+  </table>
+  <table class="facts-table">
+    <tr><th>Board</th><td>{{ app.get_board_display }}</td></tr>
+    <tr><th>Passing year</th><td>{{ app.passing_year }}</td></tr>
+    <tr><th>Class 12 marks</th><td>{{ app.class12_percentage }}%</td></tr>
+    <tr><th>Marksheet</th><td><a href="{{ app.marksheet.url }}" target="_blank" rel="noopener">Open file</a></td></tr>
+    <tr><th>Photo</th><td><a href="{{ app.photo.url }}" target="_blank" rel="noopener">Open file</a></td></tr>
+    <tr><th>Applied on</th><td>{{ app.applied_on|date:"d M Y, H:i" }}</td></tr>
+    {% if app.reviewed_on %}<tr><th>Reviewed on</th><td>{{ app.reviewed_on|date:"d M Y, H:i" }}</td></tr>{% endif %}
+  </table>
+</div>
+<p class="actions"><a class="btn" href="{% url 'receipt' app.application_number %}">View printable slip</a>
+<a class="btn ghost" href="{% url 'dashboard' %}">Back to my applications</a></p>
+{% endblock %}

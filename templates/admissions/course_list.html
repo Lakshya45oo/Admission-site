@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Courses{% endblock %}
+{% block content %}
+<h1>Courses</h1>
+<form method="get" class="search">
+  <label for="q" class="sr">Search courses</label>
+  <input id="q" name="q" value="{{ q }}" placeholder="Search by name, department or code">
+  <button class="btn small">Search</button>
+</form>
+<div class="grid">
+  {% for c in page %}{% include 'admissions/_course_card.html' %}
+  {% empty %}<p>No course matches “{{ q }}”. Try a department name such as Commerce.</p>{% endfor %}
+</div>
+{% if page.has_other_pages %}
+<nav class="pager" aria-label="Pages">
+  {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}&q={{ q }}">Previous</a>{% endif %}
+  <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a href="?page={{ page.next_page_number }}&q={{ q }}">Next</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}
